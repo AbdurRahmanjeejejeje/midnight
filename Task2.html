@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <input type="text" id="marks" placeholder="Enter you mark">
+    <button id="btn">Click</button>
+    <p id="para"></p>
+
+
+    <script>
+
+        let marks = document.getElementById('marks').value;
+        let button = document.getElementById('btn');
+        let para = document.getElementById('para');
+
+        button.addEventListener('click', () => {
+
+            let marks = document.getElementById('marks').value;
+            let mark = marks;
+
+            let checkResult = (data, returnFuction) => {
+                return returnFuction(data);
+            }
+
+            let callBack = gettingData => gettingData >= 50 ? 'Pass' : 'Fail';
+
+
+           para.textContent=`Your mark is ${marks} so that you are ${checkResult(mark, callBack)}`;
+        })
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <input type="text" id="initialPayment">
+    <button id="btnProcess">Click</button>
+    <p id="showMoney"></p>
+
+    <script>
+
+        let button = document.getElementById('btnProcess');
+        let para = document.getElementById('showMoney');
+
+
+
+        button.addEventListener('click', () => {
+
+            let initialPayment = document.getElementById('initialPayment').value;
+            let basicSalary = parseInt(initialPayment);
+            
+            let calculateSalary = (amout, returnFuction) => {
+               return returnFuction(amout);
+            }
+
+
+            let finalAmount = 0;
+            let callBack = money => finalAmount = money + 5000; finalAmount;
+
+
+
+            
+            let payment = calculateSalary(basicSalary, callBack);
+           
+            para.textContent = payment;
+
+        })
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="main">
+        <p>Maths : <input type="text"></p>
+        <p>Physics : <input type="text"></p>
+        <p>ICT : <input type="text"></p>
+    </div>
+
+    <button id="click">Check</button>
+
+    <p id="display"></p>
+
+
+    <script>
+
+        let para = document.getElementById('display');
+        let button = document.getElementById('click');
+        
+
+        button.addEventListener('click', () => {
+
+            let main = document.querySelector('.main');
+            let eachInputValue = main.querySelectorAll('input');
+            let totalMarks = 0;
+
+            eachInputValue.forEach(v => {
+                let countMark = parseInt(v.value);
+                totalMarks = countMark + totalMarks;
+            })
+
+
+            let calculateAverage = (subs, returnFunction) =>  returnFunction(subs);
+
+            let callBack = marks => {
+
+                let avg = marks / 3;
+                let finalResult =  avg >= 75 ? 'A' : avg >= 65 && avg < 75 ? 'B' : avg >= 49 && avg < 65 ? 'C' : avg >= 35 && avg < 49 ? 'S' : 'W';
+                return finalResult;
+
+            }
+
+            para.textContent = calculateAverage(totalMarks, callBack)
+        })
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
