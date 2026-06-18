@@ -24,7 +24,8 @@
 
         let para = document.getElementById('display');
         let button = document.getElementById('click');
-        
+        let avg = 0;
+
 
         button.addEventListener('click', () => {
 
@@ -38,17 +39,33 @@
             })
 
 
-            let calculateAverage = (subs, returnFunction) =>  returnFunction(subs);
+            let calculateAverage = (subs, returnFunction) => returnFunction(subs);
 
             let callBack = marks => {
 
-                let avg = marks / 3;
-                let finalResult =  avg >= 75 ? 'A' : avg >= 65 && avg < 75 ? 'B' : avg >= 49 && avg < 65 ? 'C' : avg >= 35 && avg < 49 ? 'S' : 'W';
+                avg = Math.round(marks / 3);
+                let finalResult = avg >= 75 ? 'A' : avg >= 65 && avg < 75 ? 'B' : avg >= 49 && avg < 65 ? 'C' : avg >= 35 && avg < 49 ? 'S' : 'W';
                 return finalResult;
 
             }
 
-            para.textContent = calculateAverage(totalMarks, callBack)
+            let grade = calculateAverage(totalMarks, callBack);
+        
+
+            if (avg >= 75) {
+                alert("Excellent!");
+            } else if ( avg >= 65 && avg < 75) {
+                alert("Very Good!");
+            } else if ( avg >= 49 && avg < 65) {
+                alert("Good!");
+            } else if (avg >= 35 && avg < 49) {
+                alert("Can Improve!");
+            } else {
+                alert("More Practice Needed!");
+            }
+
+
+            para.textContent = grade;
         })
 
 
